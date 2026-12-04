@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "ea2d57b1-0572-4beb-ab04-4f2a227b8b5f",
+    "name": "InterviewBabel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "23087625"
+  },
+  "item": [
+    {
+      "name": "getAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetByName",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees/search?name=juan",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "juan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Save",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n  {\r\n    \"primerNombre\": \"Erick\",\r\n    \"segundoNombre\": \"Ivan\",\r\n    \"apellidoPaterno\": \"Momox\",\r\n    \"apellidoMaterno\": \"Acevedo\",\r\n    \"edad\": 29,\r\n    \"sexo\": \"M\",\r\n    \"fechaNacimiento\": \"24/03/1997\",\r\n    \"puesto\": \"Dev\"\r\n  },\r\n  {\r\n    \"primerNombre\": \"Juan\",\r\n    \"segundoNombre\": null,\r\n    \"apellidoPaterno\": \"Perez\",\r\n    \"apellidoMaterno\": \"Perez\",\r\n    \"edad\": 29,\r\n    \"sexo\": \"M\",\r\n    \"fechaNacimiento\": \"01/11/1994\",\r\n    \"puesto\": \"Dev\"\r\n  }\r\n]\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"primerNombre\": \"Erick\",\r\n    \"segundoNombre\": \"Ivan\",\r\n    \"apellidoPaterno\": \"Momox\",\r\n    \"apellidoMaterno\": \"Acevedo\",\r\n    \"edad\": 29,\r\n    \"sexo\": \"M\",\r\n    \"fechaNacimiento\": \"24/03/1997\",\r\n    \"puesto\": \"Dev\",\r\n    \"status\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"primerNombre\": \"Erick\",\r\n    \"segundoNombre\": \"Ivan\",\r\n    \"apellidoPaterno\": \"Momox\",\r\n    \"apellidoMaterno\": \"Acevedo\",\r\n    \"edad\": 29,\r\n    \"sexo\": \"M\",\r\n    \"fechaNacimiento\": \"24/03/1997\",\r\n    \"puesto\": \"Dev\",\r\n    \"status\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/employees/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
