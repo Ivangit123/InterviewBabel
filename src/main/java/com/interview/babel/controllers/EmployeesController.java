@@ -1,38 +1,55 @@
 package com.interview.babel.controllers;
 
+import com.interview.babel.models.Employer;
+import com.interview.babel.service.EmployerService;
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("employes")
-public class EmployesController {
+@RequestMapping("employees")
+@AllArgsConstructor
+@Validated
+public class EmployeesController {
+
+    private final EmployerService employerService;
 
     @GetMapping
-    public ResponseEntity<?> GetAll(){
-        return null;
+    public ResponseEntity<?> getAll(){
+        return ResponseEntity.ok(employerService.getAll());
     }
+
     @GetMapping("/{id}")
-    public ResponseEntity<?> GetById(@PathVariable Long id){
-        return null;
+    public ResponseEntity<?> getById(@PathVariable Long id){
+        return ResponseEntity.ok(employerService.getById(id));
     }
+
     @PostMapping
-    public ResponseEntity<?> SaveEmployer(@RequestBody List<Employer> lista){
-        return null;
-    }
-    @PutMapping("/id")
-    public ResponseEntity<?> UpdateEmployer(@PathVariable Long id, @RequestBody Employer emp){
-        return null;
-    }
-    @DeleteMapping("/id")
-    public ResponseEntity<?> DeleteEmployer(){
-        return null;
+    public ResponseEntity<?> saveEmployer(@Valid @RequestBody List<Employer> lista){
+        return new ResponseEntity<>(employerService.saveEmployees(lista), HttpStatus.CREATED);
     }
 
-    @GetMapping
-    public ResponseEntity<?> GetByName(){
-        return null;
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateEmployer(@PathVariable Long id,@Valid @RequestBody Employer emp){
+        return ResponseEntity.ok(employerService.udpateEmployer(id,emp));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteEmployer(@PathVariable Long id){
+        employerService.deleteEmployer(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Employer>> searchEmployees(@RequestParam String name) {
+        List<Employer> result = employerService.getByName(name);
+        return ResponseEntity.ok(result);
+    }
 
 
 }
